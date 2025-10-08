@@ -1,0 +1,146 @@
+:root {
+    --bg: #0f1216;
+    --card: #151a21;
+    --muted: #9aa3af;
+    --text: #e6e9ee;
+    --accent: #61dafb;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial;
+    color: var(--text);
+    background: linear-gradient(180deg, #0b0e12, #0f1216 40%);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 16px
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin: 0 0 14px
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 24px 0 10px
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #202632;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px
+}
+
+@media (max-width:900px) {
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr
+    }
+}
+
+.fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+label {
+    font-size: .92rem;
+    color: var(--muted)
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #2a3342;
+    background: #0d1016;
+    color: var(--text)
+}
+
+input::placeholder {
+    color: #657084
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.small {
+    font-size: .85rem
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px
+}
+
+button {
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid #2a3342;
+    background: #0d1016;
+    color: var(--text)
+}
+
+button:hover {
+    border-color: #3a4559
+}
+
+button.ghost {
+    background: transparent
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px
+}
+
+.table th,
+.table td {
+    border-bottom: 1px solid #273043;
+    padding: 10px;
+    text-align: left
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #dd6e49;
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--accent)
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #273043;
+    margin: 18px 0
+}

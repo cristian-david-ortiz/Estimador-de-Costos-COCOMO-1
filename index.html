@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estimador de Costos COCOMO I (OO)</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Estimador de Costos — COCOMO I</h1>
+    <form class="card" action="app/compute.php" method="post" novalidate>
+      <section class="grid-2">
+        <div>
+          <label for="kloc">Tamaño del proyecto (KLOC)</label>
+          <input type="number" step="0.01" min="0.01" name="kloc" id="kloc" required placeholder="Ej: 30" />
+        </div>
+        <div>
+          <label for="salary">Salario mensual por persona (USD)</label>
+          <input type="number" step="1" min="1" name="salary" id="salary" required placeholder="Ej: 1350" />
+        </div>
+        <div>
+          <label for="mode">Modo del proyecto</label>
+          <select name="mode" id="mode" required>
+            <option value="organico">Orgánico</option>
+            <option value="semiacoplado">Semiacoplado</option>
+            <option value="empotrado">Empotrado</option>
+          </select>
+        </div>
+      </section>
+
+      <h2>
+        <input type="checkbox" id="toggleDrivers" checked style="vertical-align: middle;">
+        <label for="toggleDrivers" style="display: inline;">Ingresar manualmente los 15 Factores de Costo (Cost Drivers)</label>
+      </h2>
+      <p class="muted" id="driversDesc">Seleccioná el nivel para cada factor. Si un nivel no aplica en COCOMO I, no aparecerá.</p>
+
+      <section class="grid-3" id="driversSection">
+        <!-- PRODUCTO -->
+        <div class="fieldset">
+          <label>RELY — Fiabilidad requerida</label>
+          <select name="drivers[RELY]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>DATA — Tamaño de BD</label>
+          <select name="drivers[DATA]" required>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>CPLX — Complejidad del producto</label>
+          <select name="drivers[CPLX]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+            <option value="Extra Alto">Extra Alto</option>
+          </select>
+        </div>
+
+        <!-- HARDWARE -->
+        <div class="fieldset">
+          <label>TIME — Restricciones de tiempo de ejecución</label>
+          <select name="drivers[TIME]" required>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+            <option value="Extra Alto">Extra Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>STOR — Restricciones de memoria</label>
+          <select name="drivers[STOR]" required>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+            <option value="Extra Alto">Extra Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>VIRT — Volatilidad del entorno</label>
+          <select name="drivers[VIRT]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>TURN — Tiempo de respuesta</label>
+          <select name="drivers[TURN]" required>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+
+        <!-- PERSONAL -->
+        <div class="fieldset">
+          <label>ACAP — Capacidad del analista</label>
+          <select name="drivers[ACAP]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>AEXP — Experiencia en la aplicación</label>
+          <select name="drivers[AEXP]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>PCAP — Capacidad del programador</label>
+          <select name="drivers[PCAP]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>VEXP — Experiencia en plataforma/entorno</label>
+          <select name="drivers[VEXP]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>LTEX — Experiencia en leng./herramientas</label>
+          <select name="drivers[LTEX]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+
+        <!-- PROYECTO -->
+        <div class="fieldset">
+          <label>MODP — Prácticas modernas</label>
+          <select name="drivers[MODP]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>TOOL — Uso de herramientas</label>
+          <select name="drivers[TOOL]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label>SCED — Cronograma requerido</label>
+          <select name="drivers[SCED]" required>
+            <option value="Muy Bajo">Muy Bajo</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Nominal" selected>Nominal</option>
+            <option value="Alto">Alto</option>
+            <option value="Muy Alto">Muy Alto</option>
+          </select>
+        </div>
+      </section>
+
+      <footer class="actions">
+        <button type="submit">Calcular</button>
+        <button type="reset" class="ghost">Limpiar</button>
+        
+       
+      </footer>
+    </form>
+
+    
+  </main>
+
+  <script>
+  const toggle = document.getElementById('toggleDrivers');
+  const driversSection = document.getElementById('driversSection');
+  const driversDesc = document.getElementById('driversDesc');
+  toggle.addEventListener('change', function() {
+    driversSection.style.display = this.checked ? '' : 'none';
+    driversDesc.style.display = this.checked ? '' : 'none';
+    // Si quieres quitar el required cuando está oculto:
+    driversSection.querySelectorAll('select').forEach(sel => {
+      if (this.checked) {
+        sel.setAttribute('required', 'required');
+      } else {
+        sel.removeAttribute('required');
+      }
+    });
+  });
+  // Inicializar visibilidad
+  if (!toggle.checked) {
+    driversSection.style.display = 'none';
+    driversDesc.style.display = 'none';
+    driversSection.querySelectorAll('select').forEach(sel => sel.removeAttribute('required'));
+  }
+</script>
+</body>
+</html>

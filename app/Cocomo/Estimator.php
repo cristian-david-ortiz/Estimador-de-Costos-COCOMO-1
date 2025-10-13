@@ -37,7 +37,7 @@ final class Estimator
 
         // Costos: (1) mensual y (2) total del proyecto
         $cost_monthly = $P * $this->salary;
-        $cost_total   = $PM * $this->salary;
+        $cost_total   = $P * $this->salary;
 
         return compact('PM','TDEV','P','eaf') + [
             'EAF' => $eaf, 'a'=>$a,'b'=>$b,'c'=>$c,'d'=>$d,
@@ -47,3 +47,5 @@ final class Estimator
         ];
     }
 }
+
+

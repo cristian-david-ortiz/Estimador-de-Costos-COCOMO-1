@@ -101,7 +101,7 @@ try {
           <tr>
             <td><?= h($code) ?></td>
             <td><?= h($info['level']) ?></td>
-            <td><?= number_format($info['multiplier'], 2) ?></td>
+            <td><?= number_format($info['multiplier'], 4) ?></td>
           </tr>
         <?php endforeach; ?>
         </tbody>
